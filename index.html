@@ -1016,6 +1016,13 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
+// rastreio de uso para a aba Apps do LowSpy Tracker (rastreio.js): aberturas, instalações, notificações e vendas de dentro do app
+window.RASTREIO = { app: "guias", email: function () { return (window.DADOS && DADOS.email) || localStorage.getItem("email-membro"); },
+  item: function (href) { var V = window.VENDA_APP || {}; for (var k in V) if (V[k] && href.indexOf(V[k]) === 0) return k;
+    if (window.BONUS_PACOTE && BONUS_PACOTE.venda && href.indexOf(BONUS_PACOTE.venda) === 0) return "bonus"; } };
+</script>
+<script src="/rastreio.js?v=1"></script>
+<script>
 /* ═══════════ ACESSO (no lugar do backend /api) ═══════════
    O app de referência tem servidor próprio. Aqui o acesso vem da mesma Edge Function
    que o clubedajuh e o ateliedamari usam: POST {email} -> {itens:[...]}.
@@ -1387,6 +1394,7 @@ function abrirProduto(id) {
     else toast('Esse material está em preparação. Seu acesso já está garantido.');
     return;
   }
+  RASTREIO.ev('viu_bloqueado', id);
   var bonus = p.tipo === 'bonus', d = bonus ? BONUS_PACOTE : p, pronto = bonus || p.tipo === 'principal' || p.pronto;
   var inclui = d.inclui || ['Fila de espera: você garante o seu agora, pelo preço de lançamento', 'Entra aqui no app assim que ficar pronto, e você recebe o aviso'];
   var capa = bonus ? id : p.id;
@@ -1654,7 +1662,7 @@ $('form-login').addEventListener('submit', function (ev) {
   fetch('/api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin', body: JSON.stringify({ email: email }) })
     .then(function (r) { return r.json().then(function (j) { return { s: r.status, j: j }; }); })
     .then(function (x) {
-      if (x.j.ok) { guardar('email-membro', email); history.replaceState(null, '', '#inicio'); return carregar('Boas-vindas! Seus 100 modelos estão liberados.'); }
+      if (x.j.ok) { guardar('email-membro', email); RASTREIO.ev('login'); history.replaceState(null, '', '#inicio'); return carregar('Boas-vindas! Seus 100 modelos estão liberados.'); }
       if (x.j.erro === 'naocomprou') erro('<b>Não encontramos compra com esse e-mail.</b>Use o mesmo e-mail da compra. Se pagou no Pix agora há pouco, espere 1 ou 2 minutos e tente de novo.');
       else erro('<b>E-mail inválido.</b>Confira se digitou certinho.');
     })
