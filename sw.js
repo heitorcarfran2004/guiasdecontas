@@ -37,6 +37,7 @@ self.addEventListener("push", (event) => {
 self.addEventListener("notificationclick", (event) => {
   event.notification.close();
   const alvo = new URL((event.notification.data && event.notification.data.url) || "/#inicio", self.location.origin).href;
+  if (new URL(alvo).origin !== self.location.origin) { event.waitUntil(self.clients.openWindow(alvo)); return; } // oferta: abre o checkout
   event.waitUntil((async () => {
     const abertas = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
     for (const c of abertas) {

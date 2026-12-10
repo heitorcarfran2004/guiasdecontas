@@ -1184,16 +1184,16 @@ var CATALOGO = [
   // order bumps do checkout (26/10; conteúdo pronto em 29/10): "item" = o que o webhook grava.
   // Cada um libera só para quem comprou (decisão do Heitor em 29/10). No app, o desbloqueio custa o
   // DOBRO do preço do checkout, pelo checkout próprio de cada um (venda = link pay.wiapy.com).
-  { id: 'orixas', tipo: 'extra', pronto: true, item: 'guias-bump-orixas', titulo: 'Guia dos Orixás e Entidades Ilustrado', meta: '24 páginas', venda: VENDA_APP.orixas, preco: '9,80',
+  { id: 'orixas', tipo: 'extra', pronto: true, item: 'guias-bump-orixas', titulo: 'Guia dos Orixás e Entidades Ilustrado', meta: '24 páginas', venda: VENDA_APP.orixas, preco: '14,90',
     desc: 'Uma página ilustrada por orixá e por linha, com a guia nas cores dele.',
     inclui: ['13 orixás e 10 linhas da Umbanda','A guia nas cores de cada um','Cores, elemento, dia e saudação','Os modelos da apostila de cada orixá'] },
-  { id: 'fundamentos', tipo: 'extra', pronto: true, item: 'guias-bump-fundamentos', titulo: 'Fundamentos e Consagração das Guias', meta: '10 páginas', venda: VENDA_APP.fundamentos, preco: '11,80',
+  { id: 'fundamentos', tipo: 'extra', pronto: true, item: 'guias-bump-fundamentos', titulo: 'Fundamentos e Consagração das Guias', meta: '10 páginas', venda: VENDA_APP.fundamentos, preco: '14,90',
     desc: 'O que é a guia, para que serve, quem pode usar e os cuidados, com respeito a cada tradição.',
     inclui: ['O que é a guia e para que serve','Confecção não é consagração','Cuidados do dia a dia','Quando a guia arrebenta ou se perde'] },
-  { id: 'oracoes', tipo: 'extra', pronto: true, item: 'guias-bump-oracoes', titulo: '50 Orações e Preces de Umbanda', meta: '15 páginas', venda: VENDA_APP.oracoes, preco: '11,80',
+  { id: 'oracoes', tipo: 'extra', pronto: true, item: 'guias-bump-oracoes', titulo: '50 Orações e Preces de Umbanda', meta: '15 páginas', venda: VENDA_APP.oracoes, preco: '14,90',
     desc: 'Orações de abertura, preces da gira, aos orixás, às linhas e do dia a dia.',
     inclui: ['7 orações de domínio público, como a Prece de Cáritas','Preces aos orixás e às linhas','Preces da gira e do dia a dia'] },
-  { id: 'dicionario', tipo: 'extra', pronto: true, item: 'guias-bump-dicionario', titulo: 'Dicionário da Umbanda - 100 Termos Explicados', meta: '12 páginas', venda: VENDA_APP.dicionario, preco: '9,80',
+  { id: 'dicionario', tipo: 'extra', pronto: true, item: 'guias-bump-dicionario', titulo: 'Dicionário da Umbanda - 100 Termos Explicados', meta: '12 páginas', venda: VENDA_APP.dicionario, preco: '14,90',
     desc: '100 termos que você ouve no terreiro, de abebé a zelador, explicados em poucas linhas.',
     inclui: ['100 termos em ordem alfabética','Definições curtas e diretas','As diferenças entre as casas, quando existem'] },
   // upsell do funil (29/10): 30 Projetos de Guias Trançadas, R$ 19,90 (upsell 6ae0169…, downsell 6ae017c…
@@ -1644,6 +1644,7 @@ function desenhar(d) {
   if (TELA === 'app') desenharApp();
   if ($('v-area').hidden) mostrar('v-area');
   NV.iniciar(d);
+  if (window.PROMO_FLUT && PROMO_FLUT.iniciar && !PROMO_FLUT.ligado) { PROMO_FLUT.ligado = true; PROMO_FLUT.iniciar(); }
 }
 function carregar(aviso) {
   return fetch('/api/me', { credentials: 'same-origin', cache: 'no-store' }).then(function (r) {
@@ -2072,5 +2073,20 @@ var NV = (function () {
 carregar();
 
 </script>
+<script>
+// aviso flutuante de desconto (10/12): extras que a pessoa ainda não tem, a R$ 11,90 (oferta "App 20% OFF" de cada checkout; cheio R$ 14,90)
+var VENDA_APP_DESC = { orixas: 'https://pay.wiapy.com/8vphuhdgnY', fundamentos: 'https://pay.wiapy.com/LMBNuQ1KOM', oracoes: 'https://pay.wiapy.com/WcVJzpHaKO', dicionario: 'https://pay.wiapy.com/8yiGMHUUCP' };
+window.PROMO_FLUT = { app: 'guias', tempos: [15, 90, 300], cor: '#8a3b12', icone: '/assets/icon-gc-192.png',
+  logado: function () { return !!DADOS; },
+  ocupado: function () { return !$('folha').hidden || !$('pesquisa').hidden; },
+  itens: function () {
+    return ['orixas', 'fundamentos', 'oracoes', 'dicionario'].filter(function (id) { return !tem(id) && VENDA_APP_DESC[id]; }).map(function (id) {
+      var c = CATALOGO.filter(function (x) { return x.id === id; })[0] || {};
+      var u = new URL(VENDA_APP_DESC[id]); u.searchParams.set('utm_source', 'app'); u.searchParams.set('utm_medium', 'guias'); u.searchParams.set('utm_campaign', id); u.searchParams.set('utm_content', 'promo');
+      return { id: id, titulo: c.titulo || id, capa: '/assets/capas/' + id + '-480.webp', de: 14.90, por: 11.90, link: u.toString() };
+    });
+  } };
+</script>
+<script src="/promo-flut.js?v=1"></script>
 </body>
 </html>
