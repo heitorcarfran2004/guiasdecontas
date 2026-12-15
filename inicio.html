@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1F3A2C">
+<meta name="robots" content="noindex, nofollow">
+<title>Seu material | Guias de Contas</title>
+<!-- GERADO por funis/axe-presell/_geracao/montar.cjs: mude lá, não aqui.
+     PRE-SELL da área de membros, 4 botões nesta ordem:
+       azul    = upsell 1 (modo pre-sell)  -> https://guias-consagracao-upsell.vercel.app/?de=presell
+       amarelo = Axé do Mês (recorrência)  -> axe-do-mes-upsell ?de=guias&presell=1
+       marrom  = o app (login com o e-mail da compra) -> https://guiasdecontas.vercel.app/
+       verde   = Super Pack Axé R$ 47,90   -> https://axe-presell.vercel.app/superpack?de=guias -->
+<style>
+@font-face{font-family:Archivo;src:url(https://axe-presell.vercel.app/fonts/archivo-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Inter;src:url(https://axe-presell.vercel.app/fonts/inter-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  --areia:#F6F0E8;--papel:#FFFCF8;--tinta:#1E2621;--texto:#39423C;--cinza:#646C66;--linha:#ECE3D8;
+  --verde:#1F3A2C;--verde-esc:#164A2D;--ouro:#C2562F;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Inter,system-ui,sans-serif;color:var(--texto);background:var(--areia);min-height:100vh;
+  background-image:radial-gradient(circle at 15% 10%,#fff7ec 0,transparent 40%),radial-gradient(circle at 90% 80%,#efe6d6 0,transparent 45%)}
+a{color:inherit}
+
+/* enfeites de fundo, como na referência */
+.decor{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.decor span{position:absolute;font-size:28px;opacity:.22;animation:flutua 9s ease-in-out infinite}
+.decor .d1{left:4%;top:6%}.decor .d2{right:6%;top:22%;animation-delay:-2s}.decor .d3{left:6%;top:48%;animation-delay:-4s}
+.decor .d4{right:5%;top:66%;animation-delay:-6s}.decor .d5{left:10%;bottom:8%;animation-delay:-3s}
+@keyframes flutua{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-14px) rotate(8deg)}}
+
+.pagina{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:22px 16px 120px}
+.cartao{background:#fff;border-radius:28px;padding:22px 20px 24px;box-shadow:0 14px 40px rgba(60,40,20,.10),0 2px 6px rgba(60,40,20,.06);text-align:center}
+.selo-topo{background:var(--verde);color:#fff;font:800 12px/1 Archivo,sans-serif;letter-spacing:.22em;text-transform:uppercase;padding:9px 10px;border-radius:8px;margin-bottom:16px}
+h1{font:900 clamp(28px,8vw,38px)/1.1 Archivo,sans-serif;color:var(--tinta);letter-spacing:-.01em;margin-bottom:12px}
+.intro{font-size:16px;line-height:1.5;color:var(--cinza);margin:0 4px 20px}
+.intro strong{color:var(--tinta)}
+
+/* os 4 botões grandes da referência: azul, amarelo, marrom, verde */
+.botao{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:62px;padding:14px 18px;margin:0 0 16px;
+  border-radius:999px;text-decoration:none;font:800 15.5px/1.2 Archivo,sans-serif;letter-spacing:.03em;text-transform:uppercase;color:#fff;
+  transition:transform .12s,box-shadow .12s;position:relative;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.botao:active{transform:translateY(4px)}
+.azul{background:linear-gradient(180deg,#4C8DFF,#2563EB);box-shadow:0 6px 0 #1A47B8,0 12px 22px rgba(37,99,235,.28)}
+.amarelo{background:linear-gradient(180deg,#FFE07A,#F7B928);color:#4A3203;box-shadow:0 6px 0 #C98E0C,0 12px 22px rgba(247,185,40,.30)}
+.marrom{background:linear-gradient(180deg,#9C5634,#7A3E22);box-shadow:0 6px 0 #57290F,0 12px 22px rgba(122,62,34,.28)}
+.verde{background:linear-gradient(180deg,#6DB152,#4C8E35);box-shadow:0 6px 0 #356A23,0 12px 22px rgba(76,142,53,.28)}
+.azul:active{box-shadow:0 2px 0 #1A47B8}.amarelo:active{box-shadow:0 2px 0 #C98E0C}.marrom:active{box-shadow:0 2px 0 #57290F}.verde:active{box-shadow:0 2px 0 #356A23}
+/* brilho que passa no botão do presente */
+.amarelo::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-20deg);animation:brilho 3.2s ease-in-out infinite}
+@keyframes brilho{0%,55%{left:-60%}100%{left:130%}}
+.pulsa{animation:pulsa 2.2s ease-in-out infinite}
+@keyframes pulsa{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+
+.mockup{margin:6px -6px 18px;position:relative}
+.mockup img{width:100%;height:auto;display:block}
+.nota{font-size:13px;line-height:1.45;color:var(--cinza);margin-top:4px}
+.rodape{text-align:center;font-size:13px;color:var(--cinza);margin-top:22px}
+
+.fixo{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg,rgba(246,240,232,0),rgba(246,240,232,.95) 35%)}
+.fixo .botao{max-width:488px;margin:0 auto}
+
+.mockup img{max-width:72%;margin:0 auto}
+</style>
+<script>
+  window.LINHA = "guias";
+  window.LINKS = {
+    kit:       "https://guias-consagracao-upsell.vercel.app/?de=presell",
+    presente:  "https://axe-do-mes-upsell.vercel.app/?de=guias&presell=1",
+    app:       "https://guiasdecontas.vercel.app/",
+    superpack: "https://axe-presell.vercel.app/superpack?de=guias"
+  };
+</script>
+</head>
+<body>
+<div class="decor" aria-hidden="true"><span class="d1">📿</span><span class="d2">🕯️</span><span class="d3">🌿</span><span class="d4">⭐</span><span class="d5">✨</span></div>
+
+<main class="pagina">
+  <section class="cartao">
+    <div class="selo-topo">✦ Seu espaço Guias de Contas ✦</div>
+    <h1>Suas guias estão prontas! 🎁</h1>
+    <p class="intro">Acesse abaixo os seus <strong>100 Projetos de Guias de Contas</strong>, com o passo a passo de cada guia.</p>
+
+    <a class="botao azul pulsa" data-link="kit">📿 Conhecer a consagração das guias</a>
+
+    <div class="mockup"><img src="https://axe-presell.vercel.app/img/mockup-guias.webp" width="600" height="769" alt="Capa dos 100 Projetos de Guias de Contas"></div>
+
+    <a class="botao amarelo" data-link="presente">🎁 Ainda não peguei meu presente</a>
+    <a class="botao marrom" data-link="app">📖 Acessar meus projetos</a>
+    <a class="botao verde" data-link="superpack">✨ Adquirir outros materiais</a>
+
+    <p class="nota">Consagração, presente e outros materiais são ofertas opcionais. Seus projetos estão no botão marrom.</p>
+  </section>
+  <p class="rodape">Guias de Contas · Feito com 💛 para você</p>
+</main>
+
+<div class="fixo"><a class="botao azul" data-link="app">📱 Entrar na minha área de membros</a></div>
+
+<script>
+/* Liga os botões [data-link] aos destinos de window.LINKS.
+   Os links de OFERTA levam utm_source=presell, utm_medium=<linha>, utm_campaign=<botão> e repassam o que veio na URL
+   (src, sck, utm_*, e o ?l= da entrega, que as páginas de upsell usam no "agora não" para voltar ao app certo).
+   O link do app leva só o ?l= / ?b= da entrega (o app dos Pequenos do Axé guarda o plano por ele). */
+(function () {
+  var entrada = new URLSearchParams(location.search);
+  function montar(chave, url) {
+    if (!url) return '#';
+    var u = new URL(url, location.href);
+    if (chave === 'app') {
+      ['l', 'b'].forEach(function (k) { if (entrada.get(k) && !u.searchParams.has(k)) u.searchParams.set(k, entrada.get(k)); });
+      return u.href;
+    }
+    entrada.forEach(function (v, k) { if (!u.searchParams.has(k) && k !== 'de') u.searchParams.set(k, v); });
+    // a marca da pre-sell sempre vence o que veio na URL
+    if (window.LINHA !== 'superpack') {
+      u.searchParams.set('utm_source', 'presell');
+      u.searchParams.set('utm_medium', window.LINHA || '');
+      u.searchParams.set('utm_campaign', chave);
+    }
+    return u.origin === location.origin ? u.pathname + u.search : u.href;
+  }
+  document.querySelectorAll('[data-link]').forEach(function (a) {
+    var k = a.getAttribute('data-link');
+    a.href = montar(k, (window.LINKS || {})[k]);
+  });
+})();
+
+</script>
+</body>
+</html>
